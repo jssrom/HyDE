@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - GPU detection: AMD integrated GPUs that report as a PCI "Display controller" (e.g. Radeon 840M/860M on AMD + NVIDIA laptops in hybrid mode) are now detected. Before, the uwsm GPU env script treated these laptops as NVIDIA-only and forced `__GLX_VENDOR_LIBRARY_NAME=nvidia` and `LIBVA_DRIVER_NAME=nvidia` for the whole session, and the Waybar GPU info module could not show the AMD GPU
+- Version: `hyde-shell version` works again when the last commit message contains a single quote (#2255). `version.sh --cache` wrote the message between single quotes without escaping it, so sourcing `~/.local/state/hyde/version` failed with a syntax error or ran parts of the message as commands. A file that is already broken is rewritten by the next install or restore
 
 ## v26.11.12
 
